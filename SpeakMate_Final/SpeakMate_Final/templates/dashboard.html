@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakMate Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for gradients and font */
+        .poppins { font-family: 'Poppins', sans-serif; }
+        .gradient-blue { background-image: linear-gradient(to right, #3B82F6, #2563EB); }
+        .sidebar-item-active { background-color: #E0F2FE; color: #3B82F6; border-right: 4px solid #3B82F6; }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03); }
+    </style>
+    </head>
+<body class="poppins flex min-h-screen bg-gray-50 text-gray-800">
+
+    <aside class="w-64 bg-white shadow-xl flex-shrink-0 hidden md:block border-r border-gray-100 p-6">
+        <div class="mb-10 pt-2 flex items-center space-x-2">
+            <svg class="h-6 w-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm12 5l-2 2-2-2m0 0l-2 2-2-2"></path></svg>
+            <span class="text-xl font-bold text-gray-800">SpeakMate</span>
+        </div>
+        
+        <nav class="space-y-2">
+            <a href="#" class="flex items-center space-x-3 p-3 rounded-xl font-semibold text-gray-700 hover:bg-gray-100 transition duration-150 sidebar-item-active">
+                <span>🏠</span><span>Home</span>
+            </a>
+            <a href="practice_arena.html" class="flex items-center space-x-3 p-3 rounded-xl font-medium text-gray-700 hover:bg-gray-100 transition duration-150">
+                <span>🗣️</span><span>Practice</span>
+            </a>
+            <a href="feedback.html" class="flex items-center space-x-3 p-3 rounded-xl font-medium text-gray-700 hover:bg-gray-100 transition duration-150">
+                <span>📝</span><span>Feedback</span>
+            </a>
+            <a href="settings.html" class="flex items-center space-x-3 p-3 rounded-xl font-medium text-gray-700 hover:bg-gray-100 transition duration-150">
+                <span>👤</span><span>Profile</span>
+            </a>
+            <a href="settings.html" class="flex items-center space-x-3 p-3 rounded-xl font-medium text-gray-700 hover:bg-gray-100 transition duration-150">
+                <span>⚙️</span><span>Settings</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-6 sm:p-10 overflow-y-auto">
+        
+        <header class="mb-10 pb-4 border-b border-gray-100 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-gray-800">
+                Hi <span class="text-blue-600">Sujait</span> 👋, ready to speak confidently today?
+            </h1>
+            <div class="md:hidden w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white text-lg font-semibold">
+                S
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <div class="lg:col-span-2 bg-white rounded-3xl p-8 card-shadow gradient-blue text-white shadow-xl transition transform hover:scale-[1.02] duration-300 cursor-pointer flex flex-col justify-between min-h-[100px]">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">🎙️</span>
+                    <h2 class="text-2xl font-bold">Start Practice</h2>
+                </div>
+                <p class="text-white/80 mt-2 mb-6">Jump into a real-time conversation simulation to boost your speaking confidence instantly.</p>
+                <button class="w-full sm:w-auto px-6 py-3 bg-white text-blue-600 font-bold rounded-xl shadow-lg hover:bg-gray-100 transition duration-200">
+                    Begin Session
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 card-shadow border border-gray-100 transition hover:shadow-lg duration-200 cursor-pointer min-h-[200px] flex flex-col justify-between">
+                <div>
+                    <span class="text-3xl mb-2 block">💬</span>
+                  <button 
+  class="mt-4 w-full py-2 border border-blue-400 text-blue-600 font-medium rounded-xl 
+         hover:bg-blue-50 transition duration-150"
+  onclick="navigateToPracticeArena()"
+>
+  Chat Now
+</button>
+<script>
+  function navigateToPracticeArena() {
+    window.location.href = "practice_arena.html";
+  }
+</script>
+                </div>  
+
+            <div class="bg-white rounded-3xl p-6 card-shadow border border-gray-100 transition hover:shadow-lg duration-200 cursor-pointer min-h-[200px] flex flex-col justify-between">
+                <div>
+                    <span class="text-3xl mb-2 block">🎯</span>
+                    <h2 class="text-xl font-semibold text-gray-800">Daily Challenge</h2>
+                    <p class="text-sm text-gray-500 mt-1 italic">"The only way to do great work is to love what you do."</p>
+                </div>
+                <button class="mt-4 w-full py-2 bg-blue-600 text-white font-medium rounded-xl hover:bg-blue-700 transition duration-150">
+                    View Challenge
+                </button>
+            </div>
+            
+            <div class="md:col-span-2 lg:col-span-4 bg-white rounded-3xl p-6 card-shadow border border-gray-100">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-3xl">📈</span>
+                        <h2 class="text-xl font-semibold text-gray-800">Progress Tracker</h2>
+                    </div>
+                    <a href="#" class="text-sm text-blue-600 font-medium hover:underline">View Full Report</a>
+                </div>
+                
+                <div class="h-40 flex items-center justify-center bg-blue-50/50 rounded-lg border border-dashed border-blue-200">
+                    <p class="text-blue-500 italic font-medium">
+                        
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SpeakMate - Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex items-center justify-center">
+  <div class="max-w-md w-full bg-white p-8 rounded-xl shadow-lg">
+    <h1 class="text-2xl font-poppins font-bold text-blue-600 mb-4">SpeakMate</h1>
+    <p class="text-gray-600 mb-6">Sign in to start practicing soft skills with your AI mentor.</p>
+
+    <button id="googleSignInBtn" class="w-full bg-white border border-gray-300 rounded-lg py-3 mb-3 flex items-center justify-center gap-2">
+      <img src="https://www.svgrepo.com/show/355037/google.svg" class="h-5" alt="Google" /> Continue with Google
+    </button>
+
+    <hr class="my-4" />
+    <p class="text-sm text-gray-500">Or continue as guest (no saving)</p>
+    <a href="/practice" class="block mt-4 text-center text-blue-600">Continue as Guest</a>
+    <p class="mt-6 text-xs text-gray-400">Powered by SpeakMate • Demo</p>
+  </div>
+
+  <script type="module" src="/static/firebase-init.js"></script>
+  <script type="module" src="/static/script.js"></script>
+</body>
+</html>

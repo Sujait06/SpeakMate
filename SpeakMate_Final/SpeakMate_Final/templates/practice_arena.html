@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeakMate - Practice Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-50 font-inter flex flex-col h-screen">
+  <header class="bg-white shadow-md p-4 text-center font-poppins font-bold text-blue-600 text-xl">
+    🎙️ SpeakMate - Your AI Confidence Partner
+  </header>
+
+  <main id="chat-window" class="flex-1 overflow-y-auto p-6 space-y-4">
+    <div class="text-center text-gray-500">Say hi or start typing to begin...</div>
+  </main>
+
+  <footer class="bg-white border-t p-4 flex items-center space-x-2">
+    <button id="micBtn" class="bg-red-500 text-white p-3 rounded-full hover:bg-red-600 transition">🎙️</button>
+    <input id="userInput" type="text" placeholder="Type your message..." class="flex-1 border rounded-full px-4 py-2 focus:outline-none" />
+    <button id="sendBtn" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700">Send</button>
+  </footer>
+
+  <script>
+    const chatWindow = document.getElementById("chat-window");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const micBtn = document.getElementById("micBtn");
+
+    // --- Add message to chat ---
+    function addMessage(role, text) {
+      const div = document.createElement("div");
+      div.className = `p-3 rounded-xl max-w-xl ${role === "user" ? "ml-auto bg-blue-600 text-white" : "bg-white text-gray-800"}`;
+      div.textContent = text;
+      chatWindow.appendChild(div);
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    // --- Send message to backend ---
+    async function sendMessage() {
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMessage("user", msg);
+      input.value = "";
+
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, mode: "Confidence" })
+      });
+
+      const data = await res.json();
+      addMessage("bot", data.response || "⚠️ Something went wrong.");
+
+      // Speak AI response
+      if (data.response) {
+        fetch("/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: data.response })
+        })
+        .then(res => res.blob())
+        .then(blob => {
+          const audioURL = URL.createObjectURL(blob);
+          new Audio(audioURL).play();
+        });
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", e => { if (e.key === "Enter") sendMessage(); });
+
+    // --- Speech-to-Text (Voice Input) ---
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US";
+    recognition.onresult = e => {
+      input.value = e.results[0][0].transcript;
+      sendMessage();
+    };
+
+    micBtn.addEventListener("click", () => recognition.start());
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+Flask
+python-dotenv
+textblob
+langdetect
+gTTS
+google-generativeai

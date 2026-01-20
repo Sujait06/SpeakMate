@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chat Mentor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <h2>🧠 AI Chat Mentor</h2>
+        <p>Select your practice mode:</p>
+        <select id="coach-mode">
+            <option value="Confidence">Confidence Coach</option>
+            <option value="Grammar">Grammar Coach</option>
+            <option value="Empathy">Empathy Coach</option>
+        </select>
+
+        <div id="chat-box"></div>
+
+        <div class="input-area">
+            <input type="text" id="user-input" placeholder="Type your message..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById('user-input').value;
+            const mode = document.getElementById('coach-mode').value;
+            if (!message.trim()) return;
+
+            const chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += `<div class='user-msg'>👤 You: ${message}</div>`;
+            document.getElementById('user-input').value = '';
+
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ message, mode })
+            });
+
+            const data = await response.json();
+            if (data.response) {
+                chatBox.innerHTML += `<div class='bot-msg'>🤖 Coach: ${data.response}</div>`;
+            } else {
+                chatBox.innerHTML += `<div class='bot-msg error'>Error: ${data.error}</div>`;
+            }
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>

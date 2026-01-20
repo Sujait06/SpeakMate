@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeakMate - Practice Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">SpeakMate - Practice Arena</h1>
+    <div id="chat" class="border rounded-lg bg-white p-4 mb-4 h-[400px] overflow-auto"></div>
+    <div class="flex space-x-2">
+      <select id="mode" class="border rounded px-3 py-2">
+        <option value="Confidence">Confidence</option>
+        <option value="Grammar">Grammar</option>
+        <option value="Empathy">Empathy</option>
+      </select>
+      <input id="message" class="flex-1 border rounded px-3 py-2" placeholder="Type your message..." />
+      <button id="send" class="bg-blue-600 text-white px-4 py-2 rounded">Send</button>
+    </div>
+    <div id="nlp-info" class="mt-4 text-sm text-gray-600"></div>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

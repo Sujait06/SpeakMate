@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SpeakMate - Practice Arena</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="/static/style.css" rel="stylesheet" />
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <header class="w-full bg-white shadow p-4 flex justify-between items-center max-w-4xl">
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 bg-blue-100 rounded flex items-center justify-center text-blue-600 font-bold">SM</div>
+      <h1 class="text-xl font-poppins text-blue-700">SpeakMate</h1>
+    </div>
+    <div>
+      <button id="logoutBtn" class="text-sm text-blue-600">Logout</button>
+    </div>
+  </header>
+
+  <main class="w-full max-w-4xl p-6">
+    <section id="chat-window" class="chat-box bg-white p-6 rounded-xl shadow space-y-4">
+      <div class="bg-blue-50 p-4 rounded max-w-[80%]">👋 Hi! I’m your AI mentor. Speak or type to begin.</div>
+    </section>
+
+    <div class="mt-4 flex items-center gap-3">
+      <input id="userInput" type="text" placeholder="Type your message..." class="flex-1 p-3 border rounded-full" />
+      <button id="sendBtn" class="bg-blue-600 text-white px-4 py-2 rounded-full">Send</button>
+      <button id="micBtn" class="bg-red-500 text-white px-4 py-2 rounded-full">🎙️</button>
+      <button id="stopBtn" class="bg-gray-200 px-4 py-2 rounded-full">Stop</button>
+    </div>
+  </main>
+
+  <script type="module" src="/static/firebase-init.js"></script>
+  <script type="module" src="/static/script.js"></script>
+</body>
+</html>

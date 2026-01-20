@@ -1,0 +1,4 @@
+/* Minimal extra styles */
+body { font-family: Inter, sans-serif; background: #f8fafc; color: #1e3a8a; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+.chat-box { height: 70vh; overflow-y: auto; }

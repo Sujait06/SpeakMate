@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpeakMate | Login & Signup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white p-8 rounded-2xl shadow-2xl w-96 text-center">
+    <h1 class="text-3xl font-bold text-blue-600 mb-6">SpeakMate</h1>
+
+    <!-- Email -->
+    <input id="email" type="email" placeholder="Email" class="w-full p-3 mb-3 border rounded-xl focus:ring-2 focus:ring-blue-300 outline-none" />
+
+    <!-- Password -->
+    <input id="password" type="password" placeholder="Password" class="w-full p-3 mb-5 border rounded-xl focus:ring-2 focus:ring-blue-300 outline-none" />
+
+    <!-- Buttons -->
+    <button id="loginBtn" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold hover:bg-blue-700 transition mb-3">Login</button>
+    <button id="signupBtn" class="w-full bg-white border-2 border-blue-600 text-blue-600 py-3 rounded-xl font-semibold hover:bg-blue-50 transition">Sign Up</button>
+
+    <p id="status" class="mt-4 text-sm text-gray-600"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAS742ShnZCHr-WogaLPW5LRoXoKywhlqI",
+      authDomain: "speakmate-bbd0d.firebaseapp.com",
+      projectId: "speakmate-bbd0d",
+      storageBucket: "speakmate-bbd0d.appspot.com",
+      messagingSenderId: "505041873796",
+      appId: "1:505041873796:web:3c37a86c784c7e626ecbd1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const status = document.getElementById("status");
+
+    // --- Sign Up ---
+    document.getElementById("signupBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!email || !password) return alert("Enter email & password!");
+
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+        status.textContent = "✅ Account created! Redirecting...";
+        setTimeout(() => window.location.href = "/dashboard.html", 1000);
+      } catch (error) {
+        status.textContent = `❌ ${error.message}`;
+      }
+    });
+
+    // --- Login ---
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      if (!email || !password) return alert("Enter email & password!");
+
+      try {
+        const userCred = await signInWithEmailAndPassword(auth, email, password);
+        const token = await userCred.user.getIdToken();
+
+        // Verify with Flask backend
+        const res = await fetch("/verify_token", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idToken: token })
+        });
+
+        if (res.ok) {
+          status.textContent = "✅ Login success! Redirecting...";
+          setTimeout(() => window.location.href = "/dashboard.html", 1000);
+        } else {
+          status.textContent = "⚠️ Token verification failed.";
+        }
+      } catch (error) {
+        status.textContent = `❌ ${error.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
